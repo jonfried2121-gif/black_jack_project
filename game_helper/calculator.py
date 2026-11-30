@@ -1,21 +1,30 @@
 
 
-def get_total(player_dec:list[dict]):
-    total_player = 0
-    with_11 = 0
-    for dic in player_dec:   
-        for key,value in dic.items():
+def get_total(player_dec:list[dict]): 
+    total = 0
+    A = False
+    count = 0
+    for dic in player_dec:
+        for key,val in dic.items():
             if "a" == key:
-                with_11 += value[1]
-                total_player += value[0]
+                total += 11
+                A = True
+                count += 1
             else:
-                total_player += value
-                with_11 += value
-    if with_11 == total_player or with_11 > 21:
-        return total_player
-    return with_11
+                total += val
+    if A and total > 21:
+        for i in range(count):
+            total -= 10
+            if total <= 21:
+                return total
+        return total
+    return total
 
 def get_score(player,computer):
     player_score = get_total(player)
     computer_score = get_total(computer)
     return player_score,computer_score
+
+
+if __name__ == "__main__":
+    print(get_total([{"a":[1,11]},{"a":[1,11]}]))
