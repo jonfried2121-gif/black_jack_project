@@ -26,5 +26,3 @@ def get_score(player,computer):
     return player_score,computer_score
 
 
-if __name__ == "__main__":
-    print(get_total([{"a":[1,11]},{"a":[1,11]}]))
